@@ -1,0 +1,2229 @@
+{
+  "_type": "Project",
+  "_id": "demo-fuel-9",
+  "name": "ЛР 7. Макет ИС — вариант 9",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAAGiVJ+CJS7yOdk=",
+      "_parent": {
+        "$ref": "demo-fuel-9"
+      },
+      "name": "ЛР 7. Макет ИС",
+      "ownedElements": [
+        {
+          "_type": "FCFlowchart",
+          "_id": "AAAAAAGiVJ+CJS71Ibo=",
+          "_parent": {
+            "$ref": "AAAAAAGiVJ+CJS7yOdk="
+          },
+          "name": "Flowchart1",
+          "ownedElements": [
+            {
+              "_type": "FCFlowchartDiagram",
+              "_id": "AAAAAAGiVJ+CJS72h9g=",
+              "_parent": {
+                "$ref": "AAAAAAGiVJ+CJS71Ibo="
+              },
+              "name": "Кабинет — карты",
+              "documentation": "ВГУ, проектирование информационных систем. Вариант 9. Информационная система для работы с топливными картами.",
+              "defaultDiagram": true,
+              "ownedViews": [
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CJi76YR4=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#BCCAD7",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 25,
+                  "top": 24,
+                  "width": 932,
+                  "height": 499
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CJi79Arw=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#16364F",
+                  "fillColor": "#16364F",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 25,
+                  "top": 24,
+                  "width": 932,
+                  "height": 51
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CJi8Av70=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#FFFFFF",
+                  "font": "Arial;16;1",
+                  "showShadow": false,
+                  "left": 43,
+                  "top": 40,
+                  "width": 220,
+                  "height": 28,
+                  "text": "Топливные карты"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CJi8DVqE=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#FFFFFF",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 788,
+                  "top": 42,
+                  "width": 150,
+                  "height": 25,
+                  "text": "Автопарк «Маршрут»"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CJi8Gnss=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;24;1",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 91,
+                  "width": 400,
+                  "height": 41,
+                  "text": "Кабинет автопарка"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CJy8JKWM=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#CAD8E4",
+                  "fillColor": "#F5F8FB",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 144,
+                  "width": 280,
+                  "height": 71
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CJy8MFfE=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 56,
+                  "top": 155,
+                  "width": 252,
+                  "height": 25,
+                  "text": "Доступно для заправок"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CJy8PmTQ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;17;1",
+                  "showShadow": false,
+                  "left": 56,
+                  "top": 177,
+                  "width": 252,
+                  "height": 29,
+                  "text": "18 950,00 ₽"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CJy8S8DQ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#CAD8E4",
+                  "fillColor": "#F5F8FB",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 345,
+                  "top": 144,
+                  "width": 280,
+                  "height": 71
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CJy8VIO4=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 356,
+                  "top": 155,
+                  "width": 252,
+                  "height": 25,
+                  "text": "В резерве"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CJy8Yz4M=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;17;1",
+                  "showShadow": false,
+                  "left": 356,
+                  "top": 177,
+                  "width": 252,
+                  "height": 29,
+                  "text": "0,00 ₽"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CKC8bsCI=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#CAD8E4",
+                  "fillColor": "#F5F8FB",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 645,
+                  "top": 144,
+                  "width": 280,
+                  "height": 71
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKC8e3+8=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 656,
+                  "top": 155,
+                  "width": 252,
+                  "height": 25,
+                  "text": "Активные карты"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKC8h8ZE=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;17;1",
+                  "showShadow": false,
+                  "left": 656,
+                  "top": 177,
+                  "width": 252,
+                  "height": 29,
+                  "text": "2"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CKC8kg9I=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#DEEAF5",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 231,
+                  "width": 135,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKC8nZkc=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 51,
+                  "top": 238,
+                  "width": 123,
+                  "height": 25,
+                  "text": "Карты"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CKC8q1EU=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 190,
+                  "top": 231,
+                  "width": 135,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKC8taXw=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 196,
+                  "top": 238,
+                  "width": 123,
+                  "height": 25,
+                  "text": "Операции"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CKC8wcIE=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 335,
+                  "top": 231,
+                  "width": 135,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKC8zQ90=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 341,
+                  "top": 238,
+                  "width": 123,
+                  "height": 25,
+                  "text": "Симулятор АЗС"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKC823gY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;18;1",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 275,
+                  "width": 360,
+                  "height": 30,
+                  "text": "Карты автопарка"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CKS851H4=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#185E88",
+                  "fillColor": "#185E88",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 764,
+                  "top": 273,
+                  "width": 161,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKS88ddw=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#FFFFFF",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 768,
+                  "top": 279,
+                  "width": 153,
+                  "height": 25,
+                  "text": "Оформить карту"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CKS8/D6c=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#D6E0E9",
+                  "fillColor": "#EAF1F7",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 318,
+                  "width": 880,
+                  "height": 36
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKS9CYFE=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 53,
+                  "top": 327,
+                  "width": 87,
+                  "height": 25,
+                  "text": "Карта"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKS9FUjE=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 148,
+                  "top": 327,
+                  "width": 118,
+                  "height": 25,
+                  "text": "Водитель"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKS9Ikng=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 274,
+                  "top": 327,
+                  "width": 142,
+                  "height": 25,
+                  "text": "Состояние"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKS9L6TQ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 424,
+                  "top": 327,
+                  "width": 81,
+                  "height": 25,
+                  "text": "Лимит, л"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKS9O97Q=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 513,
+                  "top": 327,
+                  "width": 94,
+                  "height": 25,
+                  "text": "Доступно, л"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKS9RQ9w=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 615,
+                  "top": 327,
+                  "width": 302,
+                  "height": 25,
+                  "text": "Действия"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CKi9U6Rk=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#D6E0E9",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 355,
+                  "width": 880,
+                  "height": 36
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKi9Xq80=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 53,
+                  "top": 364,
+                  "width": 87,
+                  "height": 25,
+                  "text": "•••• 1842"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKi9azvY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 148,
+                  "top": 364,
+                  "width": 118,
+                  "height": 25,
+                  "text": "А. Петров"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKi9d134=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 274,
+                  "top": 364,
+                  "width": 142,
+                  "height": 25,
+                  "text": "Активна"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKi9gEA4=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 424,
+                  "top": 364,
+                  "width": 81,
+                  "height": 25,
+                  "text": "60"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKi9jV1I=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 513,
+                  "top": 364,
+                  "width": 94,
+                  "height": 25,
+                  "text": "42"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKi9msY0=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 615,
+                  "top": 364,
+                  "width": 302,
+                  "height": 25,
+                  "text": "Изменить лимит   Блокировать"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CKi9pjQ4=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#D6E0E9",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 392,
+                  "width": 880,
+                  "height": 36
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKi9sNsA=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 53,
+                  "top": 401,
+                  "width": 87,
+                  "height": 25,
+                  "text": "•••• 3907"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKi9v7fk=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 148,
+                  "top": 401,
+                  "width": 118,
+                  "height": 25,
+                  "text": "М. Иванова"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKi9yBp0=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 274,
+                  "top": 401,
+                  "width": 142,
+                  "height": 25,
+                  "text": "Активна"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKy91Q34=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 424,
+                  "top": 401,
+                  "width": 81,
+                  "height": 25,
+                  "text": "45"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKy94sdc=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 513,
+                  "top": 401,
+                  "width": 94,
+                  "height": 25,
+                  "text": "45"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKy976gU=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 615,
+                  "top": 401,
+                  "width": 302,
+                  "height": 25,
+                  "text": "Изменить лимит   Блокировать"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CKy9+cGQ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#D6E0E9",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 429,
+                  "width": 880,
+                  "height": 36
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKy+B/os=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 53,
+                  "top": 438,
+                  "width": 87,
+                  "height": 25,
+                  "text": "•••• 6281"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKy+EWuk=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 148,
+                  "top": 438,
+                  "width": 118,
+                  "height": 25,
+                  "text": "Д. Соколов"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKy+HyPk=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 274,
+                  "top": 438,
+                  "width": 142,
+                  "height": 25,
+                  "text": "Заблокирована"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKy+KTbU=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 424,
+                  "top": 438,
+                  "width": 81,
+                  "height": 25,
+                  "text": "55"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKy+Np/A=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 513,
+                  "top": 438,
+                  "width": 94,
+                  "height": 25,
+                  "text": "—"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CKy+Quj8=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CJS72h9g="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 615,
+                  "top": 438,
+                  "width": 302,
+                  "height": 25,
+                  "text": "Разблокировать"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "FCFlowchart",
+          "_id": "AAAAAAGiVJ+CKy+Tpvo=",
+          "_parent": {
+            "$ref": "AAAAAAGiVJ+CJS7yOdk="
+          },
+          "name": "Flowchart2",
+          "ownedElements": [
+            {
+              "_type": "FCFlowchartDiagram",
+              "_id": "AAAAAAGiVJ+CKy+U/mM=",
+              "_parent": {
+                "$ref": "AAAAAAGiVJ+CKy+Tpvo="
+              },
+              "name": "Кабинет — операции",
+              "documentation": "ВГУ, проектирование информационных систем. Вариант 9. Информационная система для работы с топливными картами.",
+              "ownedViews": [
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLC+Y/qQ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#BCCAD7",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 25,
+                  "top": 24,
+                  "width": 932,
+                  "height": 499
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLC+bqYY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#16364F",
+                  "fillColor": "#16364F",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 25,
+                  "top": 24,
+                  "width": 932,
+                  "height": 51
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLC+e7Aw=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#FFFFFF",
+                  "font": "Arial;16;1",
+                  "showShadow": false,
+                  "left": 43,
+                  "top": 40,
+                  "width": 220,
+                  "height": 28,
+                  "text": "Топливные карты"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLC+hMwo=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#FFFFFF",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 788,
+                  "top": 42,
+                  "width": 150,
+                  "height": 25,
+                  "text": "Автопарк «Маршрут»"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLC+k9pA=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;24;1",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 91,
+                  "width": 400,
+                  "height": 41,
+                  "text": "Кабинет автопарка"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLC+ngGk=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#CAD8E4",
+                  "fillColor": "#F5F8FB",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 144,
+                  "width": 280,
+                  "height": 71
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLC+qNNQ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 56,
+                  "top": 155,
+                  "width": 252,
+                  "height": 25,
+                  "text": "Доступно для заправок"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLC+tMbA=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;17;1",
+                  "showShadow": false,
+                  "left": 56,
+                  "top": 177,
+                  "width": 252,
+                  "height": 29,
+                  "text": "18 950,00 ₽"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLC+wy1I=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#CAD8E4",
+                  "fillColor": "#F5F8FB",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 345,
+                  "top": 144,
+                  "width": 280,
+                  "height": 71
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLC+zDCQ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 356,
+                  "top": 155,
+                  "width": 252,
+                  "height": 25,
+                  "text": "В резерве"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLS+2Y24=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;17;1",
+                  "showShadow": false,
+                  "left": 356,
+                  "top": 177,
+                  "width": 252,
+                  "height": 29,
+                  "text": "0,00 ₽"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLS+50Eg=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#CAD8E4",
+                  "fillColor": "#F5F8FB",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 645,
+                  "top": 144,
+                  "width": 280,
+                  "height": 71
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLS+8X2I=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 656,
+                  "top": 155,
+                  "width": 252,
+                  "height": 25,
+                  "text": "Активные карты"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLS+/4SY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;17;1",
+                  "showShadow": false,
+                  "left": 656,
+                  "top": 177,
+                  "width": 252,
+                  "height": 29,
+                  "text": "2"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLS/CyBg=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 231,
+                  "width": 135,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLS/FH8c=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 51,
+                  "top": 238,
+                  "width": 123,
+                  "height": 25,
+                  "text": "Карты"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLS/Iprs=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#DEEAF5",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 190,
+                  "top": 231,
+                  "width": 135,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLS/LHfU=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 196,
+                  "top": 238,
+                  "width": 123,
+                  "height": 25,
+                  "text": "Операции"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLS/OJOg=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 335,
+                  "top": 231,
+                  "width": 135,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLi/RleM=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 341,
+                  "top": 238,
+                  "width": 123,
+                  "height": 25,
+                  "text": "Симулятор АЗС"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLi/UXyg=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;18;1",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 275,
+                  "width": 360,
+                  "height": 30,
+                  "text": "Журнал операций"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLi/Xze0=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#185E88",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 772,
+                  "top": 273,
+                  "width": 153,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLi/a8os=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 776,
+                  "top": 279,
+                  "width": 145,
+                  "height": 25,
+                  "text": "Все операции ▾"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLi/dBe4=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#D6E0E9",
+                  "fillColor": "#EAF1F7",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 318,
+                  "width": 880,
+                  "height": 36
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLi/gLjk=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 53,
+                  "top": 327,
+                  "width": 112,
+                  "height": 25,
+                  "text": "Операция"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLi/jllc=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 173,
+                  "top": 327,
+                  "width": 132,
+                  "height": 25,
+                  "text": "Карта"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLi/mTTY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 313,
+                  "top": 327,
+                  "width": 102,
+                  "height": 25,
+                  "text": "Топливо"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLy/pWrs=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 423,
+                  "top": 327,
+                  "width": 112,
+                  "height": 25,
+                  "text": "Объём, л"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLy/sUSU=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 543,
+                  "top": 327,
+                  "width": 137,
+                  "height": 25,
+                  "text": "Сумма"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLy/v8L8=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 688,
+                  "top": 327,
+                  "width": 222,
+                  "height": 25,
+                  "text": "Состояние"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLy/yuzw=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#D6E0E9",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 355,
+                  "width": 880,
+                  "height": 36
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLy/1834=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 53,
+                  "top": 364,
+                  "width": 112,
+                  "height": 25,
+                  "text": "№ 1002"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLy/4IeY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 173,
+                  "top": 364,
+                  "width": 132,
+                  "height": 25,
+                  "text": "•••• 1842"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLy/7c4g=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 313,
+                  "top": 364,
+                  "width": 102,
+                  "height": 25,
+                  "text": "ДТ"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLy/+TgI=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 423,
+                  "top": 364,
+                  "width": 112,
+                  "height": 25,
+                  "text": "18"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLzABsjg=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 543,
+                  "top": 364,
+                  "width": 137,
+                  "height": 25,
+                  "text": "1 260,00 ₽"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLzAEmIY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 688,
+                  "top": 364,
+                  "width": 222,
+                  "height": 25,
+                  "text": "Завершена"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CLzAHX9k=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#D6E0E9",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 392,
+                  "width": 880,
+                  "height": 36
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CLzAKRnc=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 53,
+                  "top": 401,
+                  "width": 112,
+                  "height": 25,
+                  "text": "№ 1001"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMDANt0w=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 173,
+                  "top": 401,
+                  "width": 132,
+                  "height": 25,
+                  "text": "•••• 6281"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMDAQ3UY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 313,
+                  "top": 401,
+                  "width": 102,
+                  "height": 25,
+                  "text": "АИ-95"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMDATEM4=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 423,
+                  "top": 401,
+                  "width": 112,
+                  "height": 25,
+                  "text": "15"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMDAWJHQ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 543,
+                  "top": 401,
+                  "width": 137,
+                  "height": 25,
+                  "text": "—"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMDAZb7U=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CKy+U/mM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 688,
+                  "top": 401,
+                  "width": 222,
+                  "height": 25,
+                  "text": "Отказано"
+                }
+              ],
+              "defaultDiagram": false
+            }
+          ]
+        },
+        {
+          "_type": "FCFlowchart",
+          "_id": "AAAAAAGiVJ+CMDAcEGY=",
+          "_parent": {
+            "$ref": "AAAAAAGiVJ+CJS7yOdk="
+          },
+          "name": "Flowchart3",
+          "ownedElements": [
+            {
+              "_type": "FCFlowchartDiagram",
+              "_id": "AAAAAAGiVJ+CMDAdvZM=",
+              "_parent": {
+                "$ref": "AAAAAAGiVJ+CMDAcEGY="
+              },
+              "name": "Кабинет — симулятор АЗС",
+              "documentation": "ВГУ, проектирование информационных систем. Вариант 9. Информационная система для работы с топливными картами.",
+              "ownedViews": [
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMDAhY14=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#BCCAD7",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 25,
+                  "top": 24,
+                  "width": 932,
+                  "height": 499
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMDAkjVY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#16364F",
+                  "fillColor": "#16364F",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 25,
+                  "top": 24,
+                  "width": 932,
+                  "height": 51
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMDAndSM=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#FFFFFF",
+                  "font": "Arial;16;1",
+                  "showShadow": false,
+                  "left": 43,
+                  "top": 40,
+                  "width": 220,
+                  "height": 28,
+                  "text": "Топливные карты"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMDAqspc=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#FFFFFF",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 788,
+                  "top": 42,
+                  "width": 150,
+                  "height": 25,
+                  "text": "Автопарк «Маршрут»"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMDAtTHQ=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;24;1",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 91,
+                  "width": 400,
+                  "height": 41,
+                  "text": "Кабинет автопарка"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMDAw9Us=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#CAD8E4",
+                  "fillColor": "#F5F8FB",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 144,
+                  "width": 280,
+                  "height": 71
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMTAzebM=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 56,
+                  "top": 155,
+                  "width": 252,
+                  "height": 25,
+                  "text": "Доступно для заправок"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMTA21n8=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;17;1",
+                  "showShadow": false,
+                  "left": 56,
+                  "top": 177,
+                  "width": 252,
+                  "height": 29,
+                  "text": "18 250,00 ₽"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMTA5Ezs=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#CAD8E4",
+                  "fillColor": "#F5F8FB",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 345,
+                  "top": 144,
+                  "width": 280,
+                  "height": 71
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMTA8cuw=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 356,
+                  "top": 155,
+                  "width": 252,
+                  "height": 25,
+                  "text": "В резерве"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMTA//2c=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;17;1",
+                  "showShadow": false,
+                  "left": 356,
+                  "top": 177,
+                  "width": 252,
+                  "height": 29,
+                  "text": "700,00 ₽"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMTBC4ww=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#CAD8E4",
+                  "fillColor": "#F5F8FB",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 645,
+                  "top": 144,
+                  "width": 280,
+                  "height": 71
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMTBFH6Q=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 656,
+                  "top": 155,
+                  "width": 252,
+                  "height": 25,
+                  "text": "Активные карты"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMTBIMdM=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;17;1",
+                  "showShadow": false,
+                  "left": 656,
+                  "top": 177,
+                  "width": 252,
+                  "height": 29,
+                  "text": "2"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMTBLPJY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 231,
+                  "width": 135,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMTBO5ig=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 51,
+                  "top": 238,
+                  "width": 123,
+                  "height": 25,
+                  "text": "Карты"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMTBRq4E=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 190,
+                  "top": 231,
+                  "width": 135,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMjBUDPE=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 196,
+                  "top": 238,
+                  "width": 123,
+                  "height": 25,
+                  "text": "Операции"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMjBXgCU=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#DEEAF5",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 335,
+                  "top": 231,
+                  "width": 135,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMjBa74I=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 341,
+                  "top": 238,
+                  "width": 123,
+                  "height": 25,
+                  "text": "Симулятор АЗС"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMjBdMdg=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;18;1",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 275,
+                  "width": 460,
+                  "height": 30,
+                  "text": "Симулятор терминала АЗС"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMjBgXjM=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 325,
+                  "width": 290,
+                  "height": 25,
+                  "text": "Карта"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMjBjHv0=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#A9BBCD",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 349,
+                  "width": 290,
+                  "height": 33
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMjBmzv0=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 53,
+                  "top": 357,
+                  "width": 276,
+                  "height": 25,
+                  "text": "•••• 1842 — А. Петров"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMjBpJ34=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 349,
+                  "top": 325,
+                  "width": 170,
+                  "height": 25,
+                  "text": "Топливо"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMjBsARo=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#A9BBCD",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 349,
+                  "top": 349,
+                  "width": 170,
+                  "height": 33
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMjBvi78=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 357,
+                  "top": 357,
+                  "width": 156,
+                  "height": 25,
+                  "text": "ДТ · 70 ₽/л"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMjBy2es=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 533,
+                  "top": 325,
+                  "width": 120,
+                  "height": 25,
+                  "text": "Объём, л"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMzB1ye8=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#A9BBCD",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 533,
+                  "top": 349,
+                  "width": 120,
+                  "height": 33
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMzB4jhg=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 541,
+                  "top": 357,
+                  "width": 106,
+                  "height": 25,
+                  "text": "10"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMzB7dSY=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#185E88",
+                  "fillColor": "#185E88",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 710,
+                  "top": 350,
+                  "width": 164,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMzB+MgU=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#FFFFFF",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 714,
+                  "top": 356,
+                  "width": 156,
+                  "height": 25,
+                  "text": "Авторизовать"
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMzCBa8I=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;18;1",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 413,
+                  "width": 360,
+                  "height": 30,
+                  "text": "Действующие резервы"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMzCEySc=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#CBD6E0",
+                  "fillColor": "#F1F6FA",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 45,
+                  "top": 451,
+                  "width": 880,
+                  "height": 43
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMzCHB+w=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 56,
+                  "top": 464,
+                  "width": 469,
+                  "height": 25,
+                  "text": "№ 1003 · •••• 1842 · 10 л · 700,00 ₽"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMzCKn5E=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#185E88",
+                  "fillColor": "#185E88",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 595,
+                  "top": 457,
+                  "width": 117,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMzCNJdM=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#FFFFFF",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 599,
+                  "top": 463,
+                  "width": 109,
+                  "height": 25,
+                  "text": "Завершить"
+                },
+                {
+                  "_type": "RectangleView",
+                  "_id": "AAAAAAGiVJ+CMzCQnyg=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#185E88",
+                  "fillColor": "#FFFFFF",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;0",
+                  "showShadow": false,
+                  "left": 741,
+                  "top": 457,
+                  "width": 173,
+                  "height": 31
+                },
+                {
+                  "_type": "UMLTextView",
+                  "_id": "AAAAAAGiVJ+CMzCTED4=",
+                  "_parent": {
+                    "$ref": "AAAAAAGiVJ+CMDAdvZM="
+                  },
+                  "lineColor": "#26384C",
+                  "fontColor": "#26384C",
+                  "font": "Arial;13;1",
+                  "showShadow": false,
+                  "left": 745,
+                  "top": 463,
+                  "width": 165,
+                  "height": 25,
+                  "text": "Отменить резерв"
+                }
+              ],
+              "defaultDiagram": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "documentation": "ВГУ, проектирование информационных систем. Вариант 9. Информационная система для работы с топливными картами.",
+  "author": "Артем Юрканов"
+}

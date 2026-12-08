@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #263E55
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classBackgroundColor #F5F8FC
+skinparam usecaseBackgroundColor #F5F8FC
+skinparam stateBackgroundColor #F5F8FC
+skinparam objectBackgroundColor #F5F8FC
+skinparam sequenceLifeLineBorderColor #758A9F
+title Пакеты ИС топливных карт
+left to right direction
+package "Представление" as UI {
+  class "Кабинет автопарка" as Portal <<boundary>>
+  class "API АЗС" as Api <<boundary>>
+}
+package "Приложение" as App {
+  class "Сервис карт" as Cards <<control>>
+  class "Сервис заправок" as Refuel <<control>>
+  interface "Порт хранения" as Port
+}
+package "Предметная модель" as Domain {
+  class "Топливная карта" as Card
+  class "Счёт автопарка" as Account
+  class "Операция заправки" as Purchase
+  class "Резерв" as Hold
+}
+package "Инфраструктура" as Infra {
+  class "Хранилище SQL" as SQL
+}
+UI ..> App : вызывает сервисы
+App ..> Domain : применяет правила
+Infra ..> App : реализует порт хранения
+Infra ..> Domain : сохраняет сущности
+@enduml

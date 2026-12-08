@@ -1,0 +1,75 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #263E55
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classBackgroundColor #F5F8FC
+skinparam usecaseBackgroundColor #F5F8FC
+skinparam stateBackgroundColor #F5F8FC
+skinparam objectBackgroundColor #F5F8FC
+skinparam sequenceLifeLineBorderColor #758A9F
+title Классы ИС топливных карт
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam linetype polyline
+skinparam nodesep 42
+skinparam ranksep 48
+
+class "Автопарк" as Fleet {
+  id: UUID
+  название: String
+}
+class "Счёт автопарка" as Account {
+  id: UUID
+  остаток: Money
+  +доступнаяСумма(): Money
+}
+class "Водитель" as Driver {
+  id: UUID
+  ФИО: String
+}
+class "Топливная карта" as Card {
+  номерМаскированный: String
+  состояние: СостояниеКарты
+  дневнойЛимитЛ: Decimal
+  +блокировать()
+  +разблокировать()
+  +изменитьЛимит(литры: Decimal)
+}
+class "Операция заправки" as Purchase {
+  id: UUID
+  запросЛ: Decimal
+  заправленоЛ: Decimal [0..1]
+  состояние: СостояниеОперации
+  учётныйДень: Date
+  +завершить(литры: Decimal)
+  +отменить()
+}
+class "Резерв" as Hold {
+  объёмЛ: Decimal
+  ценаЗаЛитр: Money
+  сумма: Money
+  действуетДо: Instant
+  закрыт: Boolean
+}
+class "Терминал АЗС" as Terminal {
+  id: String
+  АЗС: String
+}
+class "Решение по команде" as Decision {
+  ключКоманды: String
+  отпечатокЗапроса: String
+  кодРезультата: String
+}
+Fleet "1" -- "1" Account
+Fleet "1" -- "0..*" Driver
+Fleet "1" -- "0..*" Card
+Driver "1" -- "0..*" Card : назначение
+Card "1" -- "0..*" Purchase
+Terminal "1" -- "0..*" Purchase
+Purchase "1" *-- "0..1" Hold
+Purchase "0..1" -- "1..*" Decision
+@enduml

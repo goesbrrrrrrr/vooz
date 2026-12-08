@@ -1,0 +1,42 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #263E55
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classBackgroundColor #F5F8FC
+skinparam usecaseBackgroundColor #F5F8FC
+skinparam stateBackgroundColor #F5F8FC
+skinparam objectBackgroundColor #F5F8FC
+skinparam sequenceLifeLineBorderColor #758A9F
+title Варианты использования ИС топливных карт
+left to right direction
+actor "Диспетчер\nавтопарка" as Dispatcher
+actor "Водитель" as Driver
+actor "Терминал АЗС" as Terminal
+rectangle "ИС топливных карт" {
+  usecase "UC-01\nОформить карту" as Issue
+  usecase "UC-02\nИзменить дневной лимит" as Limit
+  usecase "UC-03\nЗаблокировать карту" as Block
+  usecase "UC-04\nРазблокировать карту" as Unblock
+  usecase "UC-05\nПосмотреть остаток лимита" as View
+  usecase "UC-06\nАвторизовать заправку" as Authorize
+  usecase "Проверить карту,\nбаланс и лимит" as Check
+  usecase "UC-07\nЗавершить заправку" as Complete
+  usecase "UC-08\nОтменить резерв" as Cancel
+  usecase "UC-09\nПросмотреть операции" as History
+}
+Dispatcher -- Issue
+Dispatcher -- Limit
+Dispatcher -- Block
+Dispatcher -- Unblock
+Dispatcher -- History
+Driver -- View
+Driver -- History
+Authorize -- Terminal
+Complete -- Terminal
+Cancel -- Terminal
+Authorize ..> Check : <<include>>
+@enduml

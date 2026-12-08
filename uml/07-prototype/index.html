@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Топливные карты — макет ИС</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17273a;
+      --muted: #4e6074;
+      --line: #dce4ec;
+      --paper: #fff;
+      --canvas: #f3f6fa;
+      --accent: #185e88;
+      --accent-dark: #104869;
+      --ok: #246746;
+      --warn: #8c4a17;
+      --error: #9c362f;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font: 16px/1.5 system-ui, sans-serif; }
+    h1, h2, p { margin-top: 0; }
+    h1 { font-size: clamp(29px, 5vw, 40px); line-height: 1.15; margin-bottom: 8px; }
+    h2 { font-size: 22px; margin-bottom: 10px; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #1978a7; outline-offset: 3px; }
+    header { background: #102a3e; color: white; }
+    .top, main { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .top { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; gap: 11px; align-items: center; font-weight: 720; font-size: 18px; }
+    .brand-mark { width: 23px; height: 15px; border: 2px solid #9ed5e4; border-radius: 3px; position: relative; }
+    .brand-mark::after { content: ""; height: 2px; background: #9ed5e4; left: 0; right: 0; top: 3px; position: absolute; }
+    .header-meta { margin: 0; color: #d1e4ee; font-size: 14px; }
+    main { padding: 34px 0 42px; }
+    .subtle { color: var(--muted); }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    .metric, .panel, dialog { border: 1px solid var(--line); background: var(--paper); border-radius: 12px; }
+    .metric { padding: 16px 19px; }
+    .metric p { font-size: 14px; color: var(--muted); margin: 0 0 4px; }
+    .metric strong { display: block; font-size: 25px; font-variant-numeric: tabular-nums; }
+    .tabs { display: flex; gap: 8px 18px; border-bottom: 1px solid var(--line); margin-bottom: 18px; flex-wrap: wrap; }
+    .tabs button { border: 0; background: transparent; padding: 10px 4px; color: var(--muted); border-bottom: 3px solid transparent; }
+    .tabs button[aria-current="page"] { color: var(--accent-dark); font-weight: 700; border-bottom-color: var(--accent); }
+    .panel { padding: 22px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    .panel-head h2, .panel-head p { margin-bottom: 0; }
+    label { display: grid; gap: 5px; font-weight: 600; }
+    .field { width: 100%; min-height: 42px; color: var(--ink); background: var(--paper); border: 1px solid #aebdcb; border-radius: 7px; padding: 7px 10px; }
+    .search { margin: 0 0 16px; max-width: 360px; }
+    .button { display: inline-block; border: 1px solid #aebdcb; color: var(--accent-dark); background: white; border-radius: 7px; padding: 7px 12px; font-weight: 640; white-space: nowrap; }
+    .button:hover { background: #eaf3f8; }
+    .primary { color: white; background: var(--accent); border-color: var(--accent); }
+    .primary:hover { background: var(--accent-dark); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 11px 9px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { color: var(--muted); font-size: 13px; font-weight: 700; background: #f4f7fa; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pill { white-space: nowrap; font-size: 13px; font-weight: 660; padding: 3px 8px; border-radius: 5px; background: #edf2f7; }
+    .pill.ok { background: #e7f4ed; color: var(--ok); }
+    .pill.warn { background: #fff1e0; color: var(--warn); }
+    .pill.error { background: #fcece9; color: var(--error); }
+    .actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .actions .button { font-size: 13px; }
+    .form-grid { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 15px; align-items: end; }
+    .pending { margin-top: 24px; }
+    .pending-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+    dialog { padding: 24px; width: min(460px, calc(100% - 30px)); color: var(--ink); }
+    dialog::backdrop { background: #12243bac; }
+    dialog form { display: grid; gap: 14px; }
+    dialog p, dialog h2 { margin: 0; }
+    dialog .actions { justify-content: flex-end; }
+    .message { margin: 0; color: var(--error); }
+    .status { padding: 8px 0; color: var(--accent-dark); }
+    .status:empty { padding: 0; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; color: var(--muted); margin-top: 18px; font-size: 13px; }
+    .foot button { font-size: 13px; }
+    @media (max-width: 730px) {
+      .metric-grid { grid-template-columns: 1fr; gap: 8px; }
+      .metric { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .metric p { margin: 0; }
+      .metric strong { font-size: 20px; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .panel { padding: 15px; }
+      .top, main { width: calc(100% - 26px); }
+    }
+    @media (max-width: 410px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .foot { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Топливные карты</div>
+      <p class="header-meta">Автопарк «Маршрут»</p>
+    </div>
+  </header>
+  <main>
+    <h1>Кабинет автопарка</h1>
+    <p class="subtle">Управление картами, лимитами и заправками</p>
+    <section class="metric-grid" aria-label="Состояние счёта">
+      <div class="metric"><p>Доступно для заправок</p><strong id="available"></strong></div>
+      <div class="metric"><p>В резерве</p><strong id="held"></strong></div>
+      <div class="metric"><p>Активных карт</p><strong id="active"></strong></div>
+    </section>
+    <nav class="tabs" aria-label="Разделы">
+      <button type="button" data-tab="cards" aria-current="page">Карты</button>
+      <button type="button" data-tab="operations">Операции</button>
+      <button type="button" data-tab="terminal">Симулятор АЗС</button>
+    </nav>
+    <div class="status" id="feedback" role="status"></div>
+    <section id="cards" class="panel">
+      <div class="panel-head"><h2>Карты автопарка</h2><button class="button primary" id="issue" type="button">Оформить карту</button></div>
+      <label class="search">Поиск по водителю или номеру <input class="field" id="search" type="search" placeholder="Например, 1842"></label>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Карта</th><th scope="col">Водитель</th><th scope="col">Состояние</th><th scope="col">Лимит, л/сутки</th><th scope="col">Доступно сегодня, л</th><th scope="col">Действия</th></tr></thead>
+          <tbody id="card-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="operations" class="panel" hidden>
+      <div class="panel-head"><h2>Журнал операций</h2>
+        <label>Состояние
+          <select class="field" id="operation-filter">
+            <option value="all">Все операции</option>
+            <option value="authorized">Авторизована</option>
+            <option value="completed">Завершена</option>
+            <option value="declined">Отказано</option>
+            <option value="cancelled">Отменена</option>
+            <option value="expired">Резерв истёк</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th scope="col">Операция</th><th scope="col">Карта</th><th scope="col">Топливо</th><th scope="col">Объём, л</th><th scope="col">Сумма</th><th scope="col">Состояние</th></tr></thead><tbody id="operation-rows"></tbody></table>
+      </div>
+    </section>
+    <section id="terminal" class="panel" hidden>
+      <h2>Симулятор терминала АЗС</h2>
+      <p class="subtle">Проверьте авторизацию, затем подтвердите фактический объём или отмените резерв.</p>
+      <form class="form-grid" id="authorization">
+        <label>Карта <select class="field" id="terminal-card" required></select></label>
+        <label>Топливо
+          <select class="field" id="fuel"><option value="ДТ">ДТ · 70 ₽/л</option><option value="АИ-95">АИ-95 · 65 ₽/л</option></select>
+        </label>
+        <label>Объём, л <input class="field" id="liters" type="number" min="0.01" max="9999" step="0.01" value="10" required></label>
+        <button class="button primary" type="submit">Авторизовать</button>
+      </form>
+      <div class="pending">
+        <h2>Действующие резервы</h2>
+        <div id="pending-items"></div>
+      </div>
+    </section>
+    <footer class="foot">
+      <span>Учебный макет · все операции выполняются на демонстрационных данных</span>
+      <button class="button" id="reset" type="button">Сбросить демоданные</button>
+    </footer>
+  </main>
+
+  <dialog id="edit" aria-labelledby="dialog-title">
+    <form id="edit-form">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-fields"></div>
+      <p class="message" id="dialog-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="button" id="close-dialog">Отмена</button>
+        <button type="submit" class="button primary" id="dialog-submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    const byId = id => document.getElementById(id);
+    const storageKey = "fuel-card-prototype-v9";
+    const prices = { "ДТ": 7000, "АИ-95": 6500 };
+    const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
+    const money = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB" });
+    const day = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Moscow" }).format();
+    const rub = cents => money.format(cents / 100);
+    const units = hundredths => number.format(hundredths / 100);
+    const asUnits = value => Math.round(Number(value) * 100);
+    const cost = (hundredths, price) => Math.round(hundredths * price / 100);
+    const clean = value => String(value).replace(/[&<>"']/g, ch =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    const cardLabels = {
+      active: ["Активна", "ok"], blocked: ["Заблокирована", "warn"],
+      issued: ["Выпущена", ""]
+    };
+    const operationLabels = {
+      authorized: ["Авторизована", "warn"], completed: ["Завершена", "ok"],
+      declined: ["Отказано", "error"], cancelled: ["Отменена", ""],
+      expired: ["Резерв истёк", ""]
+    };
+
+    function demoState() {
+      return {
+        balance: 1895000,
+        next: 1003,
+        cards: [
+          { id: "1842", driver: "А. Петров", status: "active", limit: 6000 },
+          { id: "3907", driver: "М. Иванова", status: "active", limit: 4500 },
+          { id: "6281", driver: "Д. Соколов", status: "blocked", limit: 5500 }
+        ],
+        operations: [
+          { id: 1002, cardId: "1842", fuel: "ДТ", amount: 1800, price: prices["ДТ"],
+            day: day(), status: "completed", actual: 1800 },
+          { id: 1001, cardId: "6281", fuel: "АИ-95", amount: 1500, price: prices["АИ-95"],
+            day: day(), status: "declined", reason: "Карта заблокирована" }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (saved && Array.isArray(saved.cards) && Array.isArray(saved.operations)) return saved;
+      } catch {
+        // The prototype also runs when browser storage is unavailable.
+      }
+      return demoState();
+    }
+
+    let state = loadState();
+    let onSave = null;
+
+    function save() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch {
+        // Keep the current demonstration usable without persistent storage.
+      }
+    }
+
+    function reserved() {
+      return state.operations.filter(op => op.status === "authorized");
+    }
+
+    function expireReserves() {
+      let changed = false;
+      for (const op of reserved()) {
+        if (Date.now() >= op.expiresAt) {
+          op.status = "expired";
+          changed = true;
+        }
+      }
+      if (changed) save();
+      return changed;
+    }
+
+    function reservedBalance() {
+      return reserved().reduce((sum, op) => sum + cost(op.amount, op.price), 0);
+    }
+
+    function availableLiters(card) {
+      const currentDay = day();
+      const consumed = state.operations
+        .filter(op => op.cardId === card.id && op.day === currentDay)
+        .reduce((sum, op) => sum + (op.status === "authorized" ? op.amount : op.status === "completed" ? op.actual : 0), 0);
+      return Math.max(0, card.limit - consumed);
+    }
+
+    function badge([label, kind]) {
+      return '<span class="pill ' + kind + '">' + label + '</span>';
+    }
+
+    function button(action, id, label) {
+      return '<button class="button" type="button" data-action="' + action +
+        '" data-id="' + clean(id) + '">' + label + '</button>';
+    }
+
+    function render() {
+      expireReserves();
+      const hold = reservedBalance();
+      byId("available").textContent = rub(state.balance - hold);
+      byId("held").textContent = rub(hold);
+      byId("active").textContent = state.cards.filter(card => card.status === "active").length;
+
+      const query = byId("search").value.trim().toLocaleLowerCase("ru");
+      const cards = state.cards.filter(card => (card.id + " " + card.driver).toLocaleLowerCase("ru").includes(query));
+      byId("card-rows").innerHTML = cards.map(card => {
+        const statusAction = { active: ["block", "Блокировать"], blocked: ["unblock", "Разблокировать"], issued: ["activate", "Активировать"] }[card.status];
+        return '<tr><td class="num">•••• ' + clean(card.id) + '</td><td>' + clean(card.driver) + '</td><td>' +
+          badge(cardLabels[card.status]) + '</td><td class="num">' + units(card.limit) + '</td><td class="num">' +
+          (card.status === "active" ? units(availableLiters(card)) : "—") + '</td><td><div class="actions">' +
+          button("limit", card.id, "Изменить лимит") + button(statusAction[0], card.id, statusAction[1]) + '</div></td></tr>';
+      }).join("") || '<tr><td colspan="6">Карты не найдены.</td></tr>';
+
+      const filter = byId("operation-filter").value;
+      byId("operation-rows").innerHTML = state.operations
+        .filter(op => filter === "all" || op.status === filter).map(op => {
+          const liters = op.status === "completed" ? op.actual : op.amount;
+          const amount = ["authorized", "completed"].includes(op.status) ? rub(cost(liters, op.price)) : "—";
+          return '<tr><td class="num">№ ' + op.id + '</td><td class="num">•••• ' + clean(op.cardId) +
+            '</td><td>' + clean(op.fuel) + '</td><td class="num">' + units(liters) + '</td><td class="num">' + amount +
+            '</td><td>' + badge(operationLabels[op.status]) +
+            (op.reason ? '<br><small>' + clean(op.reason) + '</small>' : '') + '</td></tr>';
+        }).join("") || '<tr><td colspan="6">Операций с таким состоянием нет.</td></tr>';
+
+      const select = byId("terminal-card");
+      const previous = select.value;
+      select.innerHTML = state.cards.map(card => '<option value="' + clean(card.id) + '">•••• ' + clean(card.id) +
+        ' — ' + clean(card.driver) + '</option>').join("");
+      if (state.cards.some(card => card.id === previous)) select.value = previous;
+      byId("pending-items").innerHTML = reserved().map(op => '<div class="pending-item"><span>№ ' + op.id +
+        ' · •••• ' + clean(op.cardId) + ' · ' + units(op.amount) + ' л · ' + rub(cost(op.amount, op.price)) +
+        '</span><div class="actions">' + button("complete", op.id, "Завершить") +
+        button("cancel", op.id, "Отменить резерв") + '</div></div>').join("") ||
+        '<p class="subtle">Нет действующих резервов.</p>';
+    }
+
+    function openEditor(title, fields, submitLabel, handler) {
+      byId("dialog-title").textContent = title;
+      byId("dialog-fields").innerHTML = fields;
+      byId("dialog-submit").textContent = submitLabel;
+      byId("dialog-error").hidden = true;
+      onSave = handler;
+      byId("edit").showModal();
+    }
+
+    function update(message) {
+      save();
+      render();
+      byId("feedback").textContent = message;
+    }
+
+    function issueCard() {
+      openEditor("Оформить топливную карту",
+        '<label>Последние 4 цифры карты <input class="field" id="card-input" inputmode="numeric" pattern="[0-9]{4}" required></label>' +
+        '<label>Водитель <input class="field" id="driver-input" maxlength="60" required></label>' +
+        '<label>Лимит, л/сутки <input class="field" id="limit-input" type="number" min="0.01" max="9999" step="0.01" value="40" required></label>',
+        "Оформить", () => {
+          const id = byId("card-input").value;
+          const driver = byId("driver-input").value.trim();
+          if (!driver) throw Error("Укажите водителя.");
+          if (state.cards.some(card => card.id === id)) throw Error("Карта с таким номером уже оформлена.");
+          state.cards.push({ id, driver, status: "issued", limit: asUnits(byId("limit-input").value) });
+          update("Карта •••• " + id + " оформлена. Её можно активировать в списке.");
+        });
+    }
+
+    function authorize(event) {
+      event.preventDefault();
+      expireReserves();
+      const card = state.cards.find(item => item.id === byId("terminal-card").value);
+      const volume = asUnits(byId("liters").value);
+      const fuel = byId("fuel").value;
+      const price = prices[fuel];
+      let reason = "";
+      if (card.status !== "active") reason = "Карта не активна";
+      else if (volume > availableLiters(card)) reason = "Дневной лимит превышен";
+      else if (cost(volume, price) > state.balance - reservedBalance()) reason = "Недостаточно средств";
+
+      const id = state.next++;
+      state.operations.unshift({
+        id, cardId: card.id, fuel, amount: volume, price, day: day(), reason,
+        status: reason ? "declined" : "authorized", expiresAt: Date.now() + 15 * 60 * 1000
+      });
+      update(reason ? "Отказано: " + reason + "." : "Разрешение № " + id + " выдано. Средства и литры зарезервированы.");
+    }
+
+    function handleAction(action, id) {
+      if (action === "complete" || action === "cancel") {
+        expireReserves();
+        const operation = reserved().find(op => String(op.id) === id);
+        if (!operation) {
+          update("Резерв уже закрыт или истёк.");
+          return;
+        }
+        if (action === "cancel") {
+          operation.status = "cancelled";
+          update("Резерв № " + id + " снят. Списания нет.");
+          return;
+        }
+        openEditor("Завершить заправку № " + id,
+          '<label>Фактический объём, л <input class="field" id="actual-input" type="number" min="0.01" max="' +
+          (operation.amount / 100) + '" step="0.01" value="' + (operation.amount / 100) + '" required></label>',
+          "Подтвердить", () => {
+            expireReserves();
+            if (operation.status !== "authorized") throw Error("Срок действия резерва истёк.");
+            const actual = asUnits(byId("actual-input").value);
+            const amount = cost(actual, operation.price);
+            operation.actual = actual;
+            operation.status = "completed";
+            state.balance -= amount;
+            update("Заправка № " + id + " завершена. Списано " + rub(amount) + ".");
+          });
+        return;
+      }
+
+      const card = state.cards.find(item => item.id === id);
+      if (action === "limit") {
+        openEditor("Лимит карты •••• " + id,
+          '<label>Дневной лимит, л <input class="field" id="limit-input" type="number" min="0.01" max="9999" step="0.01" value="' +
+          (card.limit / 100) + '" required></label>', "Сохранить", () => {
+            card.limit = asUnits(byId("limit-input").value);
+            update("Дневной лимит карты •••• " + id + " изменён.");
+          });
+      } else if (action === "block") {
+        openEditor("Заблокировать карту •••• " + id,
+          '<p>Терминал будет отклонять новые заправки. Действующие резервы можно завершить или отменить.</p>',
+          "Заблокировать", () => {
+            card.status = "blocked";
+            update("Карта •••• " + id + " заблокирована.");
+          });
+      } else {
+        card.status = "active";
+        update("Карта •••• " + id + " активна.");
+      }
+    }
+
+    const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        for (const candidate of tabs) {
+          const selected = candidate === tab;
+          if (selected) candidate.setAttribute("aria-current", "page");
+          else candidate.removeAttribute("aria-current");
+          byId(candidate.dataset.tab).hidden = !selected;
+        }
+        byId("feedback").textContent = "";
+        render();
+      });
+    }
+    byId("search").addEventListener("input", render);
+    byId("operation-filter").addEventListener("change", render);
+    byId("issue").addEventListener("click", issueCard);
+    byId("authorization").addEventListener("submit", authorize);
+    byId("close-dialog").addEventListener("click", () => byId("edit").close());
+    byId("edit-form").addEventListener("submit", event => {
+      event.preventDefault();
+      try {
+        onSave();
+        byId("edit").close();
+      } catch (error) {
+        byId("dialog-error").textContent = error.message;
+        byId("dialog-error").hidden = false;
+      }
+    });
+    byId("reset").addEventListener("click", () => {
+      openEditor("Сбросить демоданные",
+        '<p>Карты, операции и остатки вернутся к исходному состоянию.</p>', "Сбросить", () => {
+          state = demoState();
+          byId("search").value = "";
+          byId("operation-filter").value = "all";
+          update("Демонстрационные данные восстановлены.");
+        });
+    });
+    document.addEventListener("click", event => {
+      const control = event.target.closest("[data-action]");
+      if (control) handleAction(control.dataset.action, control.dataset.id);
+    });
+    setInterval(() => { if (expireReserves()) render(); }, 5000);
+    render();
+  </script>
+</body>
+</html>

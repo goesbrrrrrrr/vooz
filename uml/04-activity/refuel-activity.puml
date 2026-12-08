@@ -1,0 +1,52 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #263E55
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classBackgroundColor #F5F8FC
+skinparam usecaseBackgroundColor #F5F8FC
+skinparam stateBackgroundColor #F5F8FC
+skinparam objectBackgroundColor #F5F8FC
+skinparam sequenceLifeLineBorderColor #758A9F
+title Процесс заправки по топливной карте
+|Водитель|
+start
+:Предъявить карту\nи указать объём;
+|Терминал АЗС|
+:Передать запрос\nавторизации;
+|ИС топливных карт|
+:Проверить карту, цену,\nлимит и доступную сумму;
+if (Авторизация возможна?) then (да)
+  :Сохранить разрешение\nи зарезервировать сумму и объём;
+else (нет)
+  :Вернуть причину отказа;
+  |Терминал АЗС|
+  :Показать отказ;
+  stop
+endif
+|Терминал АЗС|
+:Разрешить\nотпуск топлива;
+if (Топливо отпущено?) then (да)
+  :Передать\nфактический объём;
+  |ИС топливных карт|
+  if (Резерв действует и\nобъём допустим?) then (да)
+    :Списать стоимость\nфактического объёма;
+    :Закрыть резерв\nи сохранить результат;
+    |Терминал АЗС|
+    :Показать\nрезультат заправки;
+  else (нет)
+    :Вернуть отказ\nв завершении;
+    |Терминал АЗС|
+    :Передать операцию\nна сверку;
+  endif
+else (нет)
+  :Отправить отмену;
+  |ИС топливных карт|
+  :Снять\nдействующий резерв;
+  |Терминал АЗС|
+  :Показать отмену;
+endif
+stop
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #263E55
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classBackgroundColor #F5F8FC
+skinparam usecaseBackgroundColor #F5F8FC
+skinparam stateBackgroundColor #F5F8FC
+skinparam objectBackgroundColor #F5F8FC
+skinparam sequenceLifeLineBorderColor #758A9F
+title Кооперация объектов при успешной заправке
+skinparam nodesep 55
+skinparam linetype polyline
+object "<u>pos: Терминал АЗС</u>" as POS
+object "<u>api: API АЗС</u>" as API
+object "<u>service: Сервис заправок</u>" as S
+object "<u>repo: Хранилище</u>" as DB
+POS -right-> API : 1: authorize()\n2: complete()
+API -down-> S : 1.1: authorize()\n2.1: complete()
+S -left-> DB : 1.1.1: findDecision()\n1.1.2: lockCardAndAccount()\n1.1.3: saveApprovalAndReserve()\n2.1.1: lockPurchase()\n2.1.2: postChargeAndCloseReserve()
+@enduml

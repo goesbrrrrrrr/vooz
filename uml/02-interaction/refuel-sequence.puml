@@ -1,0 +1,67 @@
+@startuml
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #263E55
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classBackgroundColor #F5F8FC
+skinparam usecaseBackgroundColor #F5F8FC
+skinparam stateBackgroundColor #F5F8FC
+skinparam objectBackgroundColor #F5F8FC
+skinparam sequenceLifeLineBorderColor #758A9F
+title Авторизация и завершение заправки
+actor "Терминал АЗС" as POS
+boundary "API АЗС" as API
+control "Сервис заправок" as S
+database "Хранилище" as DB
+
+POS -> API : authorize(requestId, cardNo, fuel, liters)
+API -> S : authorize(terminalId, requestId, cardNo, fuel, liters)
+S -> DB : Найти сохранённое решение по ключу запроса
+DB --> S : Решение или отсутствие записи
+alt Команда уже обработана с теми же данными
+  S --> API : Сохранённое решение
+  API --> POS : Код и идентификатор операции
+else Ключ найден, но данные команды отличаются
+  S --> API : Конфликт ключа
+  API --> POS : Отказ без изменения операции
+else Новый запрос
+  group Транзакция авторизации
+    S -> DB : Прочитать и заблокировать данные счёта и карты
+    DB --> S : Статус карты, остатки в рублях и литрах, цена
+    alt Проверки пройдены
+      S -> DB : Записать разрешение (лимит, цена) и создать резерв
+      DB --> S : purchaseId, expiresAt
+    else Есть причина для отказа
+      S -> DB : Записать отказ с кодом причины
+      DB --> S : Зафиксированный отказ
+    end
+  end
+  S --> API : Решение после фиксации транзакции
+  API --> POS : Разрешение с purchaseId или отказ
+end
+opt Разрешение получено
+  POS -> POS : Отпустить фактический объём
+  alt Топливо отпущено
+    POS -> API : complete(commandId, purchaseId, actualLiters)
+    API -> S : complete(terminalId, commandId, purchaseId, actualLiters)
+    group Транзакция завершения
+      S -> DB : Проверить владельца, решение и состояние операции
+      alt Действующий резерв и допустимый объём
+        S -> DB : Списать actualLiters × цену резерва\nЗакрыть резерв и сохранить результат
+      else Повтор или недопустимое завершение
+        S -> DB : Получить прежний результат или код отказа
+      end
+    end
+    S --> API : Результат завершения
+    API --> POS : Подтверждение или код отказа
+  else Топливо не отпущено
+    POS -> API : cancel(commandId, purchaseId)
+    API -> S : cancel(terminalId, commandId, purchaseId)
+    S -> DB : Проверить операцию и снять действующий резерв
+    S --> API : Результат отмены
+    API --> POS : Подтверждение или код отказа
+  end
+end
+@enduml

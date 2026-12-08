@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #263E55
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classBackgroundColor #F5F8FC
+skinparam usecaseBackgroundColor #F5F8FC
+skinparam stateBackgroundColor #F5F8FC
+skinparam objectBackgroundColor #F5F8FC
+skinparam sequenceLifeLineBorderColor #758A9F
+title Состояния топливной карты
+skinparam nodesep 40
+state "Выпущена" as Issued
+state "Активна" as Active
+state "Заблокирована" as Blocked
+state "Закрыта" as Closed
+[*] --> Issued : оформить / назначить водителя
+Issued --> Active : активировать
+Active --> Blocked : заблокировать
+Blocked --> Active : разблокировать
+Issued --> Closed : закрыть
+Blocked --> Closed : закрыть [нет действующих резервов]
+Closed --> [*]
+note bottom of Active
+  Новая заправка возможна только
+  после проверки баланса и лимита.
+end note
+@enduml

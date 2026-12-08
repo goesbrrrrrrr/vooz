@@ -5,7 +5,7 @@ import argparse
 
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 DEFAULT_TEXT = "SHIFROVANIE"
-DEFAULT_VARIANT = 1  # № 26 в списке: после 25 вариантов отсчёт начинается снова.
+DEFAULT_VARIANT = 1  # № 26 в списке
 # Порядок ключей совпадает с номерами в таблице вариантов (от 1 до 25).
 VARIANT_KEYS = (
     "MAGIC", "PRICE", "ALPHA", "EARTH", "DOZER",

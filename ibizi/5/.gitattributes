@@ -1,0 +1,3 @@
+# Keep the exact bytes used for detached signatures and decryption comparisons.
+solution/LR5-code/example/document*.txt -text
+solution/LR5-code/example/decrypted-*.txt -text

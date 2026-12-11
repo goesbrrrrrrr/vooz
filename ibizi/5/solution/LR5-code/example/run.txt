@@ -1,0 +1,12 @@
+gpg (GnuPG) 2.4.9-unknown
+A  RSA 3072 / RSA 3072   0DA880DFEA9BF929F5F6DF20FF70BE8147B0C0D8
+B  RSA 3072 / RSA 3072   FAEA0DBF309715814129FDD37F1C4DAC4AF5CC09
+IMPORT A <-> B: fingerprints match; both local certifications valid
+document-unsigned.gpg: DECRYPTION_OKAY, bytes match
+  No signature in the message
+document-signed.gpg: DECRYPTION_OKAY, bytes match
+  GOODSIG + VALIDSIG (A)
+SHA-256 of original and both decrypted files:
+  d0c275933f11bddcb60a1267c19c0bb12663942e1502c1accf6d710e474be6a9
+document.txt + document.txt.sig: GOODSIG + VALIDSIG (A), exit 0
+document-modified.txt + document.txt.sig: BADSIG, exit 1

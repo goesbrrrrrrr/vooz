@@ -1,31 +1,18 @@
 @startuml
-!pragma layout smetana
-skinparam defaultFontName Arial
-skinparam defaultFontSize 15
-skinparam backgroundColor #FFFFFF
-skinparam ArrowColor #263E55
 skinparam shadowing false
-skinparam roundcorner 8
-skinparam classBackgroundColor #F5F8FC
-skinparam usecaseBackgroundColor #F5F8FC
-skinparam stateBackgroundColor #F5F8FC
-skinparam objectBackgroundColor #F5F8FC
-skinparam sequenceLifeLineBorderColor #758A9F
-title Состояния операции заправки
-state "Создана" as New
-state "Отказано" as Rejected
-state "Авторизована" as Approved
-state "Завершена" as Completed
-state "Отменена" as Cancelled
-state "Резерв истёк" as Expired
-[*] --> New : принять новый запрос
-New --> Rejected : проверить [есть причина отказа] / записать решение
-New --> Approved : проверить [все проверки успешны] / создать резерв
-Approved --> Completed : complete [резерв действует, объём допустим] / списать и закрыть резерв
-Approved --> Cancelled : cancel [резерв действует] / снять резерв
-Approved --> Expired : after(срок действия резерва) / снять резерв
-Rejected --> [*]
-Completed --> [*]
-Cancelled --> [*]
-Expired --> [*]
+skinparam defaultFontName Arial
+title Жизненный цикл операции заправки
+state "Создана" as S1
+state "Отказано" as S2
+state "Разрешена" as S3
+state "Завершена" as S4
+state "Отменена" as S5
+[*] --> S1
+S1 --> S2 : проверить [есть причина отказа]
+S1 --> S3 : проверить [разрешено] / создать резерв
+S3 --> S4 : отпуск [объём > 0] / списать по факту
+S3 --> S5 : отпуск [объём = 0] / снять резерв
+S2 --> [*]
+S4 --> [*]
+S5 --> [*]
 @enduml

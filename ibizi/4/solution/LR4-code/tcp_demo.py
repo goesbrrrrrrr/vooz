@@ -1,13 +1,12 @@
-"""ЛР №4: один короткий TCP-обмен только на своём компьютере."""
+"""ЛР №4: один TCP-обмен только на своём компьютере."""
 
 import socket
 import threading
 
-HOST = "127.0.0.1"  # К сервису нельзя подключиться из внешней сети.
+HOST = "127.0.0.1"  
 PORT = 8766
 REQUEST = b"IBIZI TCP demo\n"
 RESPONSE = b"OK\n"
-
 
 def client():
     with socket.create_connection((HOST, PORT), timeout=5) as connection:

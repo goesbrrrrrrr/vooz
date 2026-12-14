@@ -1,75 +1,79 @@
 @startuml
-!pragma layout smetana
-skinparam defaultFontName Arial
-skinparam defaultFontSize 15
-skinparam backgroundColor #FFFFFF
-skinparam ArrowColor #263E55
 skinparam shadowing false
-skinparam roundcorner 8
-skinparam classBackgroundColor #F5F8FC
-skinparam usecaseBackgroundColor #F5F8FC
-skinparam stateBackgroundColor #F5F8FC
-skinparam objectBackgroundColor #F5F8FC
-skinparam sequenceLifeLineBorderColor #758A9F
-title Классы ИС топливных карт
+skinparam defaultFontName Arial
 hide empty members
-skinparam classAttributeIconSize 0
-skinparam linetype polyline
-skinparam nodesep 42
-skinparam ranksep 48
-
-class "Автопарк" as Fleet {
-  id: UUID
-  название: String
+title Классы ИС топливных карт
+class "Менеджер" as C0 {
+  -номер: String
+  -ФИО: String
+  +оформитьЗаказ()
+  +пополнитьКарту()
+  +просмотретьОперации()
 }
-class "Счёт автопарка" as Account {
-  id: UUID
-  остаток: Money
-  +доступнаяСумма(): Money
+class "Перевозчик" as C1 {
+  -ИНН: String
+  -название: String
+  +назначитьКарту()
 }
-class "Водитель" as Driver {
-  id: UUID
-  ФИО: String
+class "Водитель" as C2 {
+  -номер: String
+  -ФИО: String
+  +узнатьОстаток()
+  +запроситьЗаправку()
 }
-class "Топливная карта" as Card {
-  номерМаскированный: String
-  состояние: СостояниеКарты
-  дневнойЛимитЛ: Decimal
-  +блокировать()
-  +разблокировать()
-  +изменитьЛимит(литры: Decimal)
+class "Заказ топлива" as C3 {
+  -номерСчёта: String
+  -топливо: String
+  -объёмЛ: Decimal
+  -оплачен: Boolean
+  +подтвердитьОплату()
 }
-class "Операция заправки" as Purchase {
-  id: UUID
-  запросЛ: Decimal
-  заправленоЛ: Decimal [0..1]
-  состояние: СостояниеОперации
-  учётныйДень: Date
-  +завершить(литры: Decimal)
+class "Топливный счёт" as C4 {
+  -номер: String
+  -остаткиЛ: Map<String, Decimal>
+  +остаток(вид: String): Decimal
+  +зачислить(заказ: Заказ топлива)
+  +перевести(перевод: Пополнение)
+}
+class "Топливная карта" as C5 {
+  -номер: String
+  -статус: String
+  -видыТоплива: String[]
+  -остаткиЛ: Map<String, Decimal>
+  +доступно(вид: String): Decimal
+  +пополнить(перевод: Пополнение)
+  +резервировать(вид: String, л: Decimal)
+  +списать(вид: String, л: Decimal)
+  +снятьРезерв()
+}
+class "Пополнение" as C6 {
+  -номер: String
+  -дата: DateTime
+  -топливо: String
+  -объёмЛ: Decimal
+  +выполнить()
+}
+class "Операция заправки" as C7 {
+  -номер: String
+  -дата: DateTime
+  -АЗС: String
+  -топливо: String
+  -запрошеноЛ: Decimal
+  -отпущеноЛ: Decimal
+  -статус: String
+  +разрешить()
+  +отказать(причина: String)
+  +завершить(фактЛ: Decimal)
   +отменить()
 }
-class "Резерв" as Hold {
-  объёмЛ: Decimal
-  ценаЗаЛитр: Money
-  сумма: Money
-  действуетДо: Instant
-  закрыт: Boolean
-}
-class "Терминал АЗС" as Terminal {
-  id: String
-  АЗС: String
-}
-class "Решение по команде" as Decision {
-  ключКоманды: String
-  отпечатокЗапроса: String
-  кодРезультата: String
-}
-Fleet "1" -- "1" Account
-Fleet "1" -- "0..*" Driver
-Fleet "1" -- "0..*" Card
-Driver "1" -- "0..*" Card : назначение
-Card "1" -- "0..*" Purchase
-Terminal "1" -- "0..*" Purchase
-Purchase "1" *-- "0..1" Hold
-Purchase "0..1" -- "1..*" Decision
+C1 "1" -- "1..*" C0
+C1 "1" -- "0..*" C2
+C1 "1" -- "1" C4
+C2 "1" -- "0..*" C5
+C0 "1" -- "0..*" C3
+C4 "1" -- "0..*" C3
+C4 "1" -- "0..*" C6
+C5 "1" -- "0..*" C6
+C0 "1" -- "0..*" C6
+C5 "1" -- "0..*" C7
 @enduml

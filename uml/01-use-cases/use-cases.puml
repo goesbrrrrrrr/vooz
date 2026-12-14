@@ -2,26 +2,22 @@
 left to right direction
 skinparam shadowing false
 actor "Менеджер перевозчика" as manager
-actor "Бухгалтер поставщика" as accounting
 actor "Водитель грузовика" as driver
-actor "Терминал АЗС" as terminal
 rectangle "ИС оператора литровых топливных карт" {
-  usecase "UC-01 Заказать дизельное топливо" as Order
-  usecase "UC-02 Учесть оплату и зачислить литры" as Credit
-  usecase "UC-03 Пополнить топливную карту литрами" as Topup
-  usecase "UC-04 Установить суточный лимит" as Limit
-  usecase "UC-05 Посмотреть операции по карте" as Report
-  usecase "UC-06 Заправить грузовик по карте" as Refuel
+  usecase "UC-01 Заказать топливо" as Order
+  usecase "UC-02 Пополнить топливную карту литрами" as Topup
+  usecase "UC-03 Посмотреть операции по карте" as Report
+  usecase "UC-04 Заправить грузовик по карте" as Refuel
+  usecase "UC-05 Посмотреть остаток на карте" as Balance
   usecase "Проверить карту и доступный объём" as Verify
   usecase "Списать фактически отпущенные литры" as Debit
 }
+' После подтверждения оплаты система автоматически зачисляет литры на общий топливный счёт перевозчика.
 manager -- Order
 manager -- Topup
-manager -- Limit
 manager -- Report
-Credit -- accounting
+Balance -- driver
 Refuel -- driver
-Refuel -- terminal
 Refuel ..> Verify : <<include>>
 Refuel ..> Debit : <<include>>
 @enduml

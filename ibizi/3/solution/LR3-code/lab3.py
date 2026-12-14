@@ -4,7 +4,7 @@ import argparse
 
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-# Номер варианта → (p, q, открытое сообщение), по таблице преподавателя.
+# Номер варианта → (p, q, открытое сообщение).
 VARIANTS = {
     1: (3, 19, "MAGIC"),
     2: (5, 17, "PRICE"),
@@ -32,7 +32,7 @@ VARIANTS = {
     24: (7, 13, "HORSE"),
     25: (11, 7, "FOCUS"),
 }
-
+#1: (3, 19, "MAGIC")
 
 def gcd(a: int, b: int) -> int:
     """НОД по алгоритму Евклида."""
@@ -73,7 +73,6 @@ def make_keys(p: int, q: int) -> tuple[int, int, int, int]:
     else:
         raise ValueError("Не удалось подобрать открытую экспоненту e.")
 
-    # Табличные числа малы: проще всего проверить d по определению.
     for d in range(1, phi):
         if (e * d) % phi == 1:
             return n, phi, e, d
@@ -84,7 +83,7 @@ def modular_power(base: int, exponent: int, modulus: int) -> int:
     """Вычисляет степень по модулю через последовательное умножение."""
     result = 1
     for _ in range(exponent):
-        # Остаток можно брать на каждом шаге: итоговый остаток не меняется.
+        # Остаток можно брать на каждом шаге итоговый остаток не меняется.
         result = (result * base) % modulus
     return result
 
